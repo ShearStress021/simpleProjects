@@ -990,27 +990,6 @@ void Renderer::display(){
 	vkQueuePresentKHR(gfxQueue,&presentInfo);
 }
 
-std::pair<uint32_t, GPUBuffer> Renderer::createImage(VkCommandBuffer commandBuffer, unsigned char *imageData, 
-		uint32_t width, uint32_t height, int channels){
-
-	VkFormat imageFormat = VK_FORMAT_R8G8B8A8_SRGB;
-	VkImageCreateInfo imageInfo {
-		.sType = VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO,
-		.imageType = VK_IMAGE_TYPE_2D,
-		.format = imageFormat,
-		.extent {.width = width, .height = height,.depth=1},
-		.mipLevels = 1,
-		.arrayLayers = 1,
-		.samples = VK_SAMPLE_COUNT_1_BIT,
-		.tiling = VK_IMAGE_TILING_OPTIMAL,
-		.usage = VK_IMAGE_USAGE_TRANSFER_DST_BIT | VK_IMAGE_USAGE_SAMPLED_BIT,
-		.initialLayout = VK_IMAGE_LAYOUT_UNDEFINED
-	};
-	VmaAllocationCreateInfo allocInfo { .usage = VMA_MEMORY_USAGE_AUTO};
-	GPUImage gpuImage{};
-
-
-}
 
 
 
